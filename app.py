@@ -957,7 +957,15 @@ def afficher_recoupement():
     if len(lignes) > 200:
         st.caption(f"Affichage limite aux 200 premiers resultats sur {len(lignes)}. Affinez votre recherche pour voir davantage.")
 
-mode = st.sidebar.radio("Mode", ["Explorer un corpus", "Recoupement inter-textes"], key="mode_select")
+mode = st.sidebar.radio("Mode", ["Explorer un corpus", "Recoupement inter-textes", "Registre d'hypothèses"], key="mode_select")
+if mode == "Registre d'hypothèses":
+    try:
+        from registre_page import afficher_registre
+    except ImportError:
+        st.warning("Module registre_page.py introuvable.")
+    else:
+        afficher_registre()
+    st.stop()
 
 if mode == "Recoupement inter-textes":
     afficher_recoupement()
