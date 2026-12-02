@@ -10,9 +10,9 @@ from itertools import combinations
 import streamlit as st
 
 CATEGORIES_GRAPHE = {"DEITY": "Dieux", "PROPHET_FIGURE": "Personnages", "NEGATIVE_ENTITY": "Adversaires",
-                     "SACRED_PLACE": "Lieux", "PEOPLE_GROUP": "Peuples"}
+                     "SACRED_PLACE": "Lieux", "PEOPLE_GROUP": "Peuples", "CELESTIAL_BEING": "\u00c9tres c\u00e9lestes"}
 COULEURS = {"DEITY": "#e6a817", "PROPHET_FIGURE": "#2a7fb8", "NEGATIVE_ENTITY": "#c0392b",
-            "SACRED_PLACE": "#2e8b57", "PEOPLE_GROUP": "#8e5ea2"}
+            "SACRED_PLACE": "#2e8b57", "PEOPLE_GROUP": "#8e5ea2", "CELESTIAL_BEING": "#8d6e63"}
 
 def _cle(nom):
     s = nom.lower().replace("\u0153", "oe")
