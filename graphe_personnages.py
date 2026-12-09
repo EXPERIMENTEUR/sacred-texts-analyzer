@@ -1,4 +1,4 @@
-# -*- coding: ascii -*-
+# -*- coding: utf-8 -*-
 """Graphe de personnages du Popol Vuh : entites reconnues (motifs du depot) reliees quand elles
 apparaissent dans le meme paragraphe. Le poids d'un lien = nombre de paragraphes communs.
 Ne montre qu'une proximite dans le texte, pas une relation etablie."""
@@ -9,10 +9,13 @@ from itertools import combinations
 
 import streamlit as st
 
-CATEGORIES_GRAPHE = {"DEITY": "Dieux", "PROPHET_FIGURE": "Personnages", "NEGATIVE_ENTITY": "Adversaires",
+CATEGORIES_GRAPHE = {"DEITY": "Dieux", "PROPHET_FIGURE": "Personnages", "NEGATIVE_ENTITY": "Entités dissidentes",
                      "SACRED_PLACE": "Lieux", "PEOPLE_GROUP": "Peuples", "CELESTIAL_BEING": "\u00c9tres c\u00e9lestes"}
 COULEURS = {"DEITY": "#e6a817", "PROPHET_FIGURE": "#2a7fb8", "NEGATIVE_ENTITY": "#c0392b",
             "SACRED_PLACE": "#2e8b57", "PEOPLE_GROUP": "#8e5ea2", "CELESTIAL_BEING": "#8d6e63"}
+AIDE_CATEGORIES = ("Les catégories décrivent la façon dont le texte lui-même présente chaque entité, sans jugement de l'outil. "
+                   "Entités dissidentes : entités que le récit présente comme opposées à l'ordre divin du texte (anges rebelles, monstres du chaos, adversaires). "
+                   "Êtres célestes : anges et autres êtres du ciel.")
 
 def _cle(nom):
     s = nom.lower().replace("\u0153", "oe")
@@ -114,7 +117,7 @@ def afficher_graphe_popol(chapitres, nettoyer, nlp):
     col1, col2 = st.columns(2)
     with col1:
         actives = st.multiselect("Categories", list(CATEGORIES_GRAPHE), default=list(CATEGORIES_GRAPHE),
-                                 format_func=lambda c: CATEGORIES_GRAPHE[c], key="graphe_cats")
+                                 format_func=lambda c: CATEGORIES_GRAPHE[c], key="graphe_cats", help=AIDE_CATEGORIES)
     with col2:
         poids_min = st.slider("Poids minimum d'un lien (paragraphes communs)", 1, max(2, wmax),
                               min(2, wmax) if portee == "Livre entier" else 1, key="graphe_poids")
@@ -171,7 +174,7 @@ def afficher_graphe_passage(liste_versets, nlp, unite="ligne"):
     col1, col2 = st.columns(2)
     with col1:
         actives = st.multiselect("Categories", presentes, default=presentes,
-                                 format_func=lambda c: CATEGORIES_GRAPHE[c], key="graphe_passage_cats")
+                                 format_func=lambda c: CATEGORIES_GRAPHE[c], key="graphe_passage_cats", help=AIDE_CATEGORIES)
     with col2:
         if wmax > 1:
             poids_min = st.slider("Poids minimum d'un lien (" + unite + "s en commun)", 1, wmax, 1, key="graphe_passage_poids")
