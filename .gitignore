@@ -9,3 +9,4 @@ diag_*.py
 patch_*.py
 manquants_rapport.txt
 anomalies_rapport*.txt
+h003_rapport.txt
