@@ -44,6 +44,14 @@ CATEGORIES_PERSONNALISEES = {
     "HUMAN_MORPHOLOGY", "ENTITY_MORPHOLOGY", "BEING_OF_LIGHT", "KNOWLEDGE_BEARER"
 }
 
+NOMS_AFFICHES = {"NEGATIVE_ENTITY": "DISSIDENT_ENTITY"}
+
+
+def nom_affiche(label):
+    """Nom affiche d'une categorie (neutre) ; la cle technique reste inchangee pour le filtrage."""
+    return NOMS_AFFICHES.get(label, label)
+
+
 ZONES = {
     "Moyen-Orient": ["Tanakh", "Coran", "Livre d'Enoch", "Apocalypse d'Esdras", "Testaments des 12 Patriarches", "Apocalypse de Baruch", "Septante (Brenton)"],
     "Mesopotamie": ["Epopee de Gilgamesh", "Enuma Elish", "Atrahasis"],
@@ -270,6 +278,7 @@ def afficher_analyse_avec_versets(liste_versets):
 
     if resultats:
         for numero, texte_ent, label in resultats:
+            label = nom_affiche(label)
             st.write(f"**Ligne {numero}** — {texte_ent} — {label}")
     else:
         st.write("Aucune entite personnalisee detectee.")
@@ -319,7 +328,7 @@ def afficher_analyse_globale(texte_complet):
     st.subheader("Entites detectees (categories personnalisees uniquement)")
     if ents_filtrees:
         for ent in ents_filtrees:
-            st.write(f"**{ent.text}** — {ent.label_}")
+            st.write(f"**{ent.text}** — {nom_affiche(ent.label_)}")
     else:
         st.write("Aucune entite personnalisee detectee.")
 
@@ -918,7 +927,7 @@ def afficher_recoupement():
 
     st.subheader("Top 20 des symboles les plus frequents (tous corpus confondus)")
     classement = sorted(
-        [(cle.split("|||")[0], cle.split("|||")[1], infos["occurrences"]) for cle, infos in resultats.items()],
+        [(cle.split("|||")[0], nom_affiche(cle.split("|||")[1]), infos["occurrences"]) for cle, infos in resultats.items()],
         key=lambda x: -x[2]
     )[:20]
 
@@ -937,7 +946,7 @@ def afficher_recoupement():
             continue
         lignes.append({
             "Entite": texte_ent,
-            "Categorie": label,
+            "Categorie": nom_affiche(label),
             "Occurrences": infos["occurrences"],
             "Corpus": ", ".join(sorted(infos["corpus"])),
             "Zones": ", ".join(sorted(infos["zones"]))
