@@ -27,9 +27,15 @@ def _resoudre_donnees():
 
 
 DATA_DIR = _resoudre_donnees()
+try:
+    import maj_donnees
+    VERSION_DONNEES = maj_donnees.actualiser(DATA_DIR)
+except Exception:
+    VERSION_DONNEES = "inconnue"
 
 
 st.set_page_config(layout="wide")
+st.sidebar.caption("Données : commit " + VERSION_DONNEES)
 st.title("Analyseur de textes sacrés")
 
 CATEGORIES_PERSONNALISEES = {
