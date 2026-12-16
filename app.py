@@ -29,7 +29,7 @@ def _resoudre_donnees():
 DATA_DIR = _resoudre_donnees()
 try:
     import maj_donnees
-    VERSION_DONNEES = maj_donnees.actualiser(DATA_DIR)
+    DATA_DIR, VERSION_DONNEES = maj_donnees.actualiser(DATA_DIR)
 except Exception:
     VERSION_DONNEES = "inconnue"
 
